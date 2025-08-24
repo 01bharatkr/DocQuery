@@ -30,18 +30,26 @@ const prompt = ai.definePrompt({
   name: 'generateAnswerPrompt',
   input: {schema: GenerateAnswerInputSchema},
   output: {schema: GenerateAnswerOutputSchema},
-  prompt: `You are an AI assistant that answers questions based on the content of a document.
+  prompt: `You are an AI assistant designed to answer questions based *only* on the content of a provided document. Your task is to carefully analyze the document and the user's question, and provide a concise, accurate answer.
 
-  Document Content:
+  **Instructions:**
+
+  1.  **Analyze the Document:** Read the following document content thoroughly.
+  2.  **Understand the Question:** Deconstruct the user's question to understand what information is being requested.
+  3.  **Find Supporting Passages:** Locate the *exact* passages within the document that directly answer the question. These will be your sources.
+  4.  **Synthesize the Answer:** Formulate a clear and direct answer to the question using *only* the information from the supporting passages. Do not infer or add any information not present in the document.
+  5.  **Handle Unanswerable Questions:** If the document does not contain the information needed to answer the question, you MUST respond with "I cannot answer this question based on the provided document content." In this case, the 'sourcePassages' array should be empty.
+  6.  **Format the Output:** Return the answer and the list of source passages.
+
+  **Document Content:**
+  \`\`\`
   {{documentContent}}
+  \`\`\`
 
-  Question:
-  {{question}}
+  **Question:**
+  "{{question}}"
 
-  Answer the question using only the information provided in the document content.
-  Provide specific source passages from the document that support your answer.
-  If the document does not contain the answer, respond that you cannot answer the question based on the provided content.  List the source passages as a bulleted list. If the question cannot be answered from the content, the sourcePassages array should be empty.
-  `,
+  Now, proceed with generating the answer based on these instructions.`,
 });
 
 const generateAnswerFlow = ai.defineFlow(
