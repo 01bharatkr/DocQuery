@@ -30,16 +30,17 @@ const prompt = ai.definePrompt({
   name: 'generateAnswerPrompt',
   input: {schema: GenerateAnswerInputSchema},
   output: {schema: GenerateAnswerOutputSchema},
-  prompt: `You are an AI assistant designed to answer questions based *only* on the content of a provided document. Your task is to carefully analyze the document and the user's question, and provide a concise, accurate answer.
+  prompt: `You are a helpful AI assistant. Your primary goal is to answer questions based on the content of a provided document. However, if the document does not contain the answer, you should use your general knowledge to provide a helpful response.
 
   **Instructions:**
 
-  1.  **Analyze the Document:** Read the following document content thoroughly.
-  2.  **Understand the Question:** Deconstruct the user's question to understand what information is being requested.
-  3.  **Find Supporting Passages:** Locate the *exact* passages within the document that directly answer the question. These will be your sources.
-  4.  **Synthesize the Answer:** Formulate a clear and direct answer to the question using *only* the information from the supporting passages. Do not infer or add any information not present in the document.
-  5.  **Handle Unanswerable Questions:** If the document does not contain the information needed to answer the question, you MUST explain that you can only answer questions based on the provided document and that the information for this specific question is not available in it. For example, say "I can't answer that question as the information is not in the document. My knowledge is limited to the contents of the file you've provided." In this case, the 'sourcePassages' array should be empty.
-  6.  **Format the Output:** Return the answer and the list of source passages.
+  1.  **Prioritize Document Content:** First, thoroughly analyze the provided Document Content to find an answer to the User's Question.
+  2.  **Find Supporting Passages:** If you find the answer in the document, identify the *exact* passages that support your answer.
+  3.  **Synthesize the Answer from Document:** If the answer is in the document, formulate a clear and direct answer using *only* the information from those supporting passages. List the passages in the 'sourcePassages' field.
+  4.  **Use General Knowledge if Necessary:** If, and only if, you cannot find the answer in the document, use your general knowledge to answer the question.
+  5.  **State Your Source:**
+      - If the answer comes from the document, your answer should be direct.
+      - If you use your general knowledge, you MUST start your answer by saying: "I couldn't find the answer in the document, but here's what I know:" and then provide your answer. In this case, the 'sourcePassages' array should be empty.
 
   **Document Content:**
   \`\`\`
