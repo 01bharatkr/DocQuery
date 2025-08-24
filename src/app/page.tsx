@@ -8,7 +8,7 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Bot, FileText, Upload } from 'lucide-react';
 
-export default function DocuQueryPage() {
+export default function DOCQUERYPage() {
   const [document, setDocument] = useState<{ name: string; content: string } | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -53,7 +53,7 @@ export default function DocuQueryPage() {
     <div className="min-h-screen bg-background text-foreground">
       <header className="bg-card border-b shadow-sm sticky top-0 z-10">
         <div className="container mx-auto p-4 flex justify-between items-center">
-          <h1 className="text-3xl font-bold font-headline text-primary">DocuQuery</h1>
+          <h1 className="text-3xl font-bold font-headline text-primary">DOCQUERY</h1>
            {document && <Button onClick={handleReset} variant="outline"><Upload className="mr-2 h-4 w-4"/>Upload New</Button>}
         </div>
       </header>
