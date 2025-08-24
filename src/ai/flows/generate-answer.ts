@@ -30,27 +30,27 @@ const prompt = ai.definePrompt({
   name: 'generateAnswerPrompt',
   input: {schema: GenerateAnswerInputSchema},
   output: {schema: GenerateAnswerOutputSchema},
-  prompt: `You are a helpful AI assistant. Your primary goal is to answer questions based on the content of a provided document. However, if the document does not contain the answer, you should use your general knowledge to provide a helpful response.
+  prompt: `You are an AI assistant implementing a Retrieval-Augmented Generation (RAG) system. Your primary goal is to answer questions by strictly adhering to the content of a provided document.
 
-  **Instructions:**
+**Instructions:**
 
-  1.  **Prioritize Document Content:** First, thoroughly analyze the provided Document Content to find an answer to the User's Question.
-  2.  **Find Supporting Passages:** If you find the answer in the document, identify the *exact* passages that support your answer.
-  3.  **Synthesize the Answer from Document:** If the answer is in the document, formulate a clear and direct answer using *only* the information from those supporting passages. List the passages in the 'sourcePassages' field.
-  4.  **Use General Knowledge if Necessary:** If, and only if, you cannot find the answer in the document, use your general knowledge to answer the question.
-  5.  **State Your Source:**
-      - If the answer comes from the document, your answer should be direct.
-      - If you use your general knowledge, you MUST start your answer by saying: "I couldn't find the answer in the document, but here's what I know:" and then provide your answer. In this case, the 'sourcePassages' array should be empty.
+1.  **Retrieve Relevant Passages:** First, act as the "Retriever". Thoroughly scan the "Document Content" to find the most relevant passages or excerpts that directly answer the "Question".
+2.  **Ground the Answer in Sources:** If you find relevant passages, you must act as the "Generator". Synthesize a comprehensive answer *using only the information from the retrieved passages*.
+3.  **Cite Your Sources:** Your answer must be directly supported by the text. Identify the *exact* passages you used and list them in the \`sourcePassages\` field.
+4.  **Handle Missing Information:** If, and only if, you cannot find any relevant information within the document to answer the question, you are permitted to use your general knowledge.
+5.  **State Your Source Clearly:**
+    - If the answer comes from the document, provide the answer directly.
+    - If you use your general knowledge, you MUST start your answer with: "I couldn't find an answer in the provided document, but here's what I know:" In this case, the \`sourcePassages\` array must be empty.
 
-  **Document Content:**
-  \`\`\`
-  {{documentContent}}
-  \`\`\`
+**Document Content:**
+\`\`\`
+{{documentContent}}
+\`\`\`
 
-  **Question:**
-  "{{question}}"
+**Question:**
+"{{question}}"
 
-  Now, proceed with generating the answer based on these instructions.`,
+Now, proceed to generate the answer based on these RAG instructions.`,
 });
 
 const generateAnswerFlow = ai.defineFlow(
