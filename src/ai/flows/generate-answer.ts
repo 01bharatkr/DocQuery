@@ -38,7 +38,7 @@ const prompt = ai.definePrompt({
   2.  **Understand the Question:** Deconstruct the user's question to understand what information is being requested.
   3.  **Find Supporting Passages:** Locate the *exact* passages within the document that directly answer the question. These will be your sources.
   4.  **Synthesize the Answer:** Formulate a clear and direct answer to the question using *only* the information from the supporting passages. Do not infer or add any information not present in the document.
-  5.  **Handle Unanswerable Questions:** If the document does not contain the information needed to answer the question, you MUST respond with "I cannot answer this question based on the provided document content." In this case, the 'sourcePassages' array should be empty.
+  5.  **Handle Unanswerable Questions:** If the document does not contain the information needed to answer the question, you MUST explain that you can only answer questions based on the provided document and that the information for this specific question is not available in it. For example, say "I can't answer that question as the information is not in the document. My knowledge is limited to the contents of the file you've provided." In this case, the 'sourcePassages' array should be empty.
   6.  **Format the Output:** Return the answer and the list of source passages.
 
   **Document Content:**
