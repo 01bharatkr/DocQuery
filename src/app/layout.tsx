@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'DOCQUERY',
+  title: 'DocQuery',
   description: 'Intelligent Document Interaction with AI',
 };
 
