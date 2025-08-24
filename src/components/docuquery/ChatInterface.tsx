@@ -82,7 +82,7 @@ export default function ChatInterface({
   };
 
   return (
-    <div className="flex flex-col h-[65vh]">
+    <div className="flex flex-col h-[70vh]">
       <ScrollArea className="flex-1 p-4" ref={scrollAreaRef}>
         <div className="space-y-6">
           {messages.map((message) => (

@@ -50,15 +50,15 @@ export default function DocQueryPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground flex flex-col">
       <header className="bg-card border-b shadow-sm sticky top-0 z-10">
         <div className="container mx-auto p-4 flex justify-between items-center">
           <h1 className="text-3xl font-bold font-headline text-primary">DocQuery</h1>
            {document && <Button onClick={handleReset} variant="outline"><Upload className="mr-2 h-4 w-4"/>Upload New</Button>}
         </div>
       </header>
-      <main className="container mx-auto p-4 md:p-8">
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
+      <main className="flex-1 container mx-auto p-4 md:p-8">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start h-full">
           <Card className="lg:col-span-2 lg:sticky lg:top-24">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
@@ -70,7 +70,7 @@ export default function DocQueryPage() {
               {document ? (
                 <div className="space-y-4 text-center">
                     <p className="font-semibold text-lg">{document.name}</p>
-                    <p className="text-sm text-muted-foreground p-4 bg-muted rounded-md h-32 overflow-y-auto text-left">
+                    <p className="text-sm text-muted-foreground p-4 bg-muted rounded-md h-48 overflow-y-auto text-left">
                       {document.content}
                     </p>
                 </div>
@@ -80,7 +80,7 @@ export default function DocQueryPage() {
             </CardContent>
           </Card>
           
-          <Card className="lg:col-span-3">
+          <Card className="lg:col-span-3 h-full">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Bot className="text-primary" />
