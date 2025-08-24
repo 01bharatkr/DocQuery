@@ -12,10 +12,10 @@ export default function DocQueryPage() {
   const [document, setDocument] = useState<{ name: string; content: string } | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
 
   const handleDocumentUpload = (file: File) => {
-    // Client-side text extraction is limited. 
-    // For a production app, use a server-side service to parse PDF, DOCX, etc.
+    setUploadError(null);
     if (file.type === 'text/plain') {
       const reader = new FileReader();
       reader.onload = (e) => {
@@ -31,14 +31,16 @@ export default function DocQueryPage() {
       };
       reader.readAsText(file);
     } else {
-      // Simulate reading for other file types by creating dummy content.
-      const dummyContent = `This is a placeholder for the content of "${file.name}". A real application would extract the text from the file on a server. You can ask questions based on this simulated content. For example: "What is this document about?"`;
-      setDocument({ name: file.name, content: dummyContent });
+      const errorContent = `This application can only process .txt files directly in the browser.
+
+To analyze a .pdf or .docx file, please open the document, copy its content, paste it into a plain text editor, and save it as a .txt file. Then, upload the new .txt file.`;
+      
+      setDocument({ name: file.name, content: errorContent });
       setMessages([
         {
           id: '1',
           role: 'assistant',
-          content: `Document "${file.name}" uploaded. What would you like to know?`,
+          content: `File type not supported. Please see the document content for instructions.`,
         },
       ]);
     }
@@ -47,6 +49,7 @@ export default function DocQueryPage() {
   const handleReset = () => {
     setDocument(null);
     setMessages([]);
+    setUploadError(null);
   }
 
   return (
@@ -70,7 +73,7 @@ export default function DocQueryPage() {
               {document ? (
                 <div className="space-y-4 text-center">
                     <p className="font-semibold text-lg">{document.name}</p>
-                    <p className="text-sm text-muted-foreground p-4 bg-muted rounded-md h-48 overflow-y-auto text-left">
+                    <p className="text-sm text-muted-foreground p-4 bg-muted rounded-md h-48 overflow-y-auto text-left whitespace-pre-wrap">
                       {document.content}
                     </p>
                 </div>
